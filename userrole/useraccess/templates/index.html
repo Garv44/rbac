@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RBAC Console</title>
+</head>
+<body>
+
+<h2>RBAC Console</h2>
+
+<input type="text" id="username" placeholder="Username" required /><br><br>
+<input type="password" id="password" placeholder="Password" required /><br><br>
+<input type="text" id="org_id" placeholder="Organization ID" required /><br><br>
+
+<button onclick="callAPI('create')">Create Product</button>
+<button onclick="callAPI('view')">View Products</button>
+<button onclick="callAPI('update')">Update Product</button>
+<button onclick="callAPI('delete')">Delete Product</button>
+
+<pre id="result"></pre>
+
+<script>
+async function callAPI(action) {
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const orgId = document.getElementById("org_id").value;
+
+    const response = await fetch("/login_form_api/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            username,
+            password,
+            org_id: orgId,
+            action: action
+        })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
